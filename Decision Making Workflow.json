@@ -1,0 +1,181 @@
+{
+  "name": "Decision Making Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -208
+      ],
+      "id": "24ef8922-f667-4c03-9f75-eeeb8b827203",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc57af70-ec80-4109-8d90-d89399724fe2",
+              "name": "Students Name",
+              "value": "John Joe",
+              "type": "string"
+            },
+            {
+              "id": "3f28dd22-a61e-4b9d-b989-84e34fbec61a",
+              "name": "Score",
+              "value": 65,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        -208
+      ],
+      "id": "5f9c776b-f62d-40ee-b4d9-c5ef5b3e98fe",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "96fbd4a8-77be-42c2-8a7f-975f6ed32987",
+              "leftValue": "={{ $json.Score }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        144,
+        -208
+      ],
+      "id": "7a7fc123-e89c-461d-b048-e3b6566dba74",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a400c308-fe6b-4354-8560-ad236bd77372",
+              "name": "Result",
+              "value": "Pass",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        -304
+      ],
+      "id": "d41f945a-f50d-4e40-86ad-1402a9d2b725",
+      "name": "Pass"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f54cfcbd-e37c-4a57-aab8-1bd249fec789",
+              "name": "Result",
+              "value": "Fail",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        -112
+      ],
+      "id": "6ddde6d7-981f-4aff-bf7d-1b0f9c48a98b",
+      "name": "Fail"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Pass",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2f339903-3a57-4c8d-bafd-c023fb012935",
+  "meta": {
+    "instanceId": "fd9bcd340bb05d3595a9db93535b398b55cfb7cf84881cef48096b547a32de56"
+  },
+  "id": "TFQqv3xoNl1REVUC",
+  "tags": []
+}
